@@ -100,6 +100,11 @@
 				<p class="goods-note" hidden>ただいま販売の準備中です。</p>
 
 				<section class="panel goods-section">
+					<h2 class="panel-title">チームタオル</h2>
+					<ul class="goods-list team-list" id="team-towel"></ul>
+				</section>
+
+				<section class="panel goods-section">
 					<h2 class="panel-title">選手タオル</h2>
 					<ul class="goods-list" id="towel"></ul>
 				</section>
@@ -148,6 +153,16 @@
 		note.hidden = false;
 	}else{
 		note.hidden = Boolean(TOWEL.chumon);
+
+		/* チームタオル */
+		TEAM_TOWEL_LIST.forEach(function(towel){
+			const li = make("li", "goods-item", "");
+			const text = make("div", "goods-text", "");
+			text.append(make("h3", "goods-name", towel.namae));
+			addPrice(text, TEAM_TOWEL, "準備中");
+			li.append(photo(towel.shashin, "チームタオル " + towel.namae, 1200, 360), text);
+			document.querySelector("#team-towel").append(li);
+		});
 
 		/* 選手タオル */
 		TOWEL_LIST.forEach(function(towel){

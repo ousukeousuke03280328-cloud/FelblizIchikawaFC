@@ -7,8 +7,18 @@
    shashin = 写真のファイル名。写真は「グッズ」の中の images フォルダに入れる
 */
 
+/* ▼ チームタオル（値段と注文先は、4種類に同じものが出る） */
+const TEAM_TOWEL = { nedan:"2,300円", chumon:"" };
+
+const TEAM_TOWEL_LIST = [
+	{ namae:"オレンジ×ブラック",     shashin:"team-towel-1.jpg" },
+	{ namae:"オレンジ×ホワイト",     shashin:"team-towel-2.jpg" },
+	{ namae:"ブラック×オレンジ",     shashin:"team-towel-3.jpg" },
+	{ namae:"オレンジ×マスコット柄", shashin:"team-towel-4.jpg" },
+];
+
 /* ▼ 選手タオル（値段と注文先は、全部のタオルに同じものが出る） */
-const TOWEL = { nedan:"", chumon:"" };
+const TOWEL = { nedan:"2,300円", chumon:"" };
 
 const TOWEL_LIST = [
 	{ bango:"1",  namae:"片倉 大輝",       shashin:"towel-01.jpg" },
