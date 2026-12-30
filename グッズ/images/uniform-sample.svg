@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" font-family="Arial, Helvetica, sans-serif" font-weight="900" text-anchor="middle">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f2f2"/><stop offset="1" stop-color="#bdbdbd"/></linearGradient>
+<path id="s" d="M130 60 L175 40 Q225 78 275 40 L320 60 L420 150 L362 222 L322 190 L322 500 Q225 522 128 500 L128 190 L88 222 L30 150 Z"/></defs>
+<rect width="1000" height="600" fill="#242424"/>
+<g transform="translate(35 25)"><use href="#s" fill="url(#g)" stroke="#8a8a8a" stroke-width="3"/><path d="M175 40 Q225 78 275 40 L268 58 Q225 98 182 58 Z" fill="#8a8a8a"/><rect x="250" y="130" width="42" height="50" rx="6" fill="none" stroke="#8a8a8a" stroke-width="3" stroke-dasharray="7 5"/><text x="225" y="300" font-size="38" fill="#8a8a8a">SAMPLE</text></g>
+<g transform="translate(515 25)"><use href="#s" fill="url(#g)" stroke="#8a8a8a" stroke-width="3"/><path d="M175 40 Q225 58 275 40 L270 54 Q225 72 180 54 Z" fill="#8a8a8a"/><text x="225" y="170" font-size="36" fill="#8a8a8a">SAMPLE</text><text x="225" y="345" font-size="150" fill="#8a8a8a">00</text></g>
+</svg>
