@@ -1,0 +1,181 @@
+/* ナビバー、SNSアイコン、見出しは common.css にまとめてある */
+@import url("common.css");
+
+/* ===== 写真と名前 ===== */
+.TOP{
+	margin-top:79px;
+	overflow:hidden;
+	background:
+		linear-gradient(118deg, #242424 0 14%, transparent 14.1%),
+		linear-gradient(118deg, transparent 0 30%, #ff5a00 30.1% 47%, transparent 47.1% 48.4%, rgba(255,90,0,.7) 48.5% 49.3%, transparent 49.4%),
+		#0f0f0f;
+	border-bottom:1px solid #2b2b2b;
+}
+.parent-photo-infomation{
+	box-sizing:border-box;
+	max-width:1280px;
+	min-height:640px;
+	margin:0 auto;
+	padding:0 90px;
+	display:grid;
+	grid-template-columns:minmax(0, 1fr) minmax(0, 1.15fr);
+	gap:70px;
+}
+.PlayerPhoto{
+	align-self:end;/*写真の下を、背景のいちばん下にそろえる*/
+	justify-self:center;
+	display:block;
+	width:100%;
+	height:600px;
+	object-fit:contain;
+	object-position:center bottom;
+	filter:drop-shadow(0 0 18px rgba(0,0,0,.6));
+}
+.card-record{
+	align-self:center;
+}
+.number{
+	display:block;
+	font-size:clamp(100px, 13vw, 180px);
+	font-weight:900;
+	line-height:1;
+	transform:skewX(-15deg);
+	transform-origin:left bottom;
+	text-shadow:
+		-5px 0 0 #ff5a00,
+		-10px 0 0 rgba(220, 30, 0, .7),
+		-15px 0 0 rgba(220, 30, 0, .35);
+}
+.name-position{
+	display:flex;
+	flex-direction:column;
+	align-items:flex-start;
+	margin-top:14px;
+}
+.name-en{
+	color:#ff8a4a;
+	font-size:clamp(18px, 2vw, 26px);
+	font-weight:700;
+}
+.name-ja{
+	font-size:clamp(32px, 4vw, 54px);
+	font-weight:900;
+	line-height:1.3;
+}
+.position{
+	margin-top:8px;
+	padding:2px 12px;
+	background:#ff5a00;
+	font-weight:700;
+}
+
+/* ===== 試合数・ゴール数・アシスト数 ===== */
+.record{
+	display:grid;
+	grid-template-columns:repeat(3, 1fr);
+	max-width:430px;
+	margin-top:30px;
+	padding:16px 0;
+	border:1px solid #3a3a3a;
+	background:#161616;
+	text-align:center;
+	font-size:14px;
+	font-weight:700;
+}
+.record > div{
+	display:flex;
+	flex-direction:column;
+}
+.record > div + div{
+	border-left:1px solid #383838;
+}
+.record-number{
+	color:#ff5a00;
+	font-size:40px;
+	font-weight:900;
+	line-height:1.2;
+}
+
+/* ===== 個人のSNS ===== */
+.individual-SNS{
+	display:flex;
+	justify-content:center;
+	gap:20px;
+	padding:50px 0 10px;
+}
+.individual-SNS a:hover{
+	filter:brightness(1.25);
+}
+
+/* ===== プロフィール ===== */
+.profile-parent{
+	box-sizing:border-box;
+	max-width:1100px;
+	width:calc(100% - 180px);
+	margin:24px auto 0;
+	display:grid;
+	grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));
+	gap:28px 24px;
+	padding:26px 28px;
+	border:1px solid #3a3a3a;
+	background:#161616;
+}
+.profile{
+	margin:0;
+}
+.profile dd{
+	margin:0;
+	line-height:1.7;
+}
+.profile .profile-title{
+	margin-bottom:8px;
+	padding-left:10px;
+	border-left:4px solid #ff5a00;
+	font-size:14px;
+	font-weight:700;
+	line-height:1.3;
+	color:#cfcfcf;
+}
+.profile-content,
+.profile-name{
+	font-size:17px;
+	font-weight:700;
+}
+.back-link{
+	margin-top:60px;
+}
+body{
+	padding-bottom:110px;
+	background:
+		linear-gradient(142deg, transparent 0 60%, rgba(255,90,0,.7) 60.6% 62%, transparent 62.6% 68%, #ff5a00 68.6%) right bottom / 170px 130px no-repeat,
+		#0f0f0f;
+}
+
+@media (max-width:700px){
+	.TOP{
+		background:
+			linear-gradient(118deg, transparent 0 34%, #ff5a00 34.2% 78%, transparent 78.2% 80%, rgba(255,90,0,.7) 80.2% 82%, transparent 82.2%) top / 100% 400px no-repeat,
+			#0f0f0f;
+	}
+	.parent-photo-infomation{
+		grid-template-columns:minmax(0, 1fr);
+		gap:0;
+		padding:0 74px 40px 18px;/*右はSNSアイコンの分あける*/
+	}
+	.PlayerPhoto{
+		height:380px;
+		margin-top:20px;
+	}
+	.card-record{
+		position:relative;
+		margin-top:-60px;/*背番号を写真に少し重ねる*/
+	}
+	.record-number{
+		font-size:32px;
+	}
+	.profile-parent{
+		width:auto;
+		margin:16px 74px 0 18px;
+		padding:20px 18px;
+	}
+}

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="noindex">
+	<title>練習予定の管理</title>
+	<link rel="stylesheet" href="calendar.css">
+	<script>
+	/* Live Server の自動更新を、このページだけ止める（保存の途中で画面が更新されるのを防ぐ） */
+	window.WebSocket = function(){};
+	</script>
+</head>
+<body class="kanri">
+	<main>
+		<h1 class="title">練習予定の管理</h1>
+		<p class="help">日付を押す → 予定を書いて「この内容で入れる」を押す → 最後に「保存する」を押す</p>
+
+		<div class="month-bar">
+			<button class="month-move" id="prev">前の月</button>
+			<h2 id="month-title"></h2>
+			<button class="month-move" id="following">次の月</button>
+		</div>
+		<div class="grid" id="grid"></div>
+
+		<section class="panel" id="panel">
+			<h2 id="panel-title">日付を選んでください</h2>
+			<div id="panel-body" hidden>
+				<fieldset class="kinds">
+					<label><input type="radio" name="shurui" value="renshu">練習</label>
+					<label><input type="radio" name="shurui" value="taikai">大会</label>
+					<label><input type="radio" name="shurui" value="event">その他（忘年会など）</label>
+				</fieldset>
+				<div class="fields">
+					<label>カレンダーに太く出る名前<input id="namae" placeholder="例 忘年会"></label>
+					<label>時間<input id="jikan" placeholder="例 19:00〜21:00"></label>
+					<label>場所<input id="basho" placeholder="例 〇〇グラウンド"></label>
+					<label>メモ<input id="memo" placeholder="例 雨のため"></label>
+				</div>
+				<div class="actions">
+					<button class="action" id="do-add">この内容で入れる</button>
+					<button class="action quiet" id="do-chushi">この日の練習を中止にする</button>
+					<button class="action quiet" id="do-reset">いつもの予定に戻す</button>
+				</div>
+			</div>
+		</section>
+
+		<section class="panel">
+			<h2>毎週の練習</h2>
+			<div id="kihon"></div>
+		</section>
+
+		<div class="save-bar">
+			<button class="action save" id="save">保存する</button>
+			<p id="message" role="status">変更はありません</p>
+		</div>
+	</main>
+
+	<script src="yotei.js"></script>
+	<script src="calendar.js"></script>
+	<script>
+	const $ = function(id){ return document.getElementById(id); };
+	const now = new Date();
+	let year = now.getFullYear();
+	let month = now.getMonth();
+	let selected = null;   /* いま選んでいる日 */
+	let typing = false;    /* 書いたけれど、まだ「この内容で入れる」を押していないか */
+	let changed = false;   /* まだ保存していない変更があるか */
+
+	function markChanged(){
+		changed = true;
+		$("message").textContent = "まだ保存していない変更があります";
+		draw();
+	}
+
+	/* ---------- カレンダー ---------- */
+	function draw(){
+		$("month-title").textContent = year + "年" + (month + 1) + "月";
+		drawMonth($("grid"), year, month, pick, selected && toKey(selected));
+	}
+
+	function moveMonth(n){
+		const moved = new Date(year, month + n, 1);
+		year = moved.getFullYear();
+		month = moved.getMonth();
+		draw();
+	}
+	$("prev").addEventListener("click", function(){ moveMonth(-1); });
+	$("following").addEventListener("click", function(){ moveMonth(1); });
+
+	/* ---------- 選んだ日 ---------- */
+	function pick(date){
+		selected = date;
+		const key = toKey(date);
+		const plan = getPlan(date);
+		const kihon = YOTEI.kihon.find(function(k){ return k.youbi === date.getDay(); });
+
+		$("panel-title").textContent = (date.getMonth() + 1) + "月" + date.getDate() + "日（"
+			+ YOUBI[date.getDay()] + "）：" + (plan ? plan.label : "練習なし");
+		$("panel-body").hidden = false;
+		$("jikan").value = plan ? plan.jikan : "";
+		$("basho").value = plan ? plan.basho : "";
+		$("memo").value = plan ? plan.memo : "";
+
+		const chushi = plan && plan.type === "chushi";
+		const saved = YOTEI.tsuika[key];
+		const shurui = saved && saved.shurui || "renshu";
+		document.querySelector('[name="shurui"][value="' + shurui + '"]').checked = true;
+		$("namae").value = saved ? plan.label : defaultName("renshu", kihon);
+
+		$("do-chushi").hidden = !kihon || chushi || shurui !== "renshu";
+		$("do-reset").hidden = !chushi && !saved;
+		$("do-reset").textContent = kihon ? "いつもの予定に戻す" : "この予定を消す";
+		typing = false;
+		draw();
+	}
+
+	/* 種類を変えたら、名前も合わせて変える（自分で書いた名前はそのまま） */
+	document.querySelectorAll('[name="shurui"]').forEach(function(radio){
+		radio.addEventListener("change", function(){
+			if(["", "練習", "追加練習", "大会"].includes($("namae").value.trim())){
+				const kihon = YOTEI.kihon.some(function(k){ return k.youbi === selected.getDay(); });
+				$("namae").value = radio.value === "event" ? "" : defaultName(radio.value, kihon);
+			}
+			$("namae").focus();
+		});
+	});
+	$("panel-body").addEventListener("input", function(){ typing = true; });
+
+	$("do-chushi").addEventListener("click", function(){
+		const key = toKey(selected);
+		delete YOTEI.tsuika[key];
+		YOTEI.chushi[key] = $("memo").value.trim();
+		markChanged();
+		pick(selected);
+	});
+	$("do-add").addEventListener("click", function(){
+		const key = toKey(selected);
+		const shurui = document.querySelector('[name="shurui"]:checked').value;
+		const namae = $("namae").value.trim();
+		if(shurui === "event" && !namae){
+			$("message").textContent = "「カレンダーに太く出る名前」を書いてください";
+			$("namae").focus();
+			return;
+		}
+		/* 中止の理由が、入れ直した予定に残らないようにする */
+		const memo = $("memo").value.trim();
+		YOTEI.tsuika[key] = {
+			shurui: shurui,
+			namae: namae,
+			jikan: $("jikan").value.trim(),
+			basho: $("basho").value.trim(),
+			memo: memo === YOTEI.chushi[key] ? "" : memo
+		};
+		delete YOTEI.chushi[key];
+		markChanged();
+		pick(selected);
+	});
+	$("do-reset").addEventListener("click", function(){
+		delete YOTEI.chushi[toKey(selected)];
+		delete YOTEI.tsuika[toKey(selected)];
+		markChanged();
+		pick(selected);
+	});
+
+	/* ---------- 毎週の練習 ---------- */
+	YOUBI.forEach(function(name, i){
+		const saved = YOTEI.kihon.find(function(k){ return k.youbi === i; });
+		const row = make("div", "kihon-row");
+		const label = make("label", "kihon-day");
+		const check = make("input");
+		const jikan = make("input");
+		const basho = make("input");
+		check.type = "checkbox";
+		check.checked = Boolean(saved);
+		jikan.placeholder = "時間";
+		basho.placeholder = "場所";
+		jikan.setAttribute("aria-label", name + "曜日の時間");
+		basho.setAttribute("aria-label", name + "曜日の場所");
+		jikan.value = saved ? saved.jikan : "";
+		basho.value = saved ? saved.basho : "";
+		label.append(check, name + "曜日");
+		row.append(label, jikan, basho);
+		$("kihon").append(row);
+
+		function update(){
+			jikan.disabled = basho.disabled = !check.checked;
+			YOTEI.kihon = YOTEI.kihon.filter(function(k){ return k.youbi !== i; });
+			if(check.checked){
+				YOTEI.kihon.push({ youbi:i, jikan:jikan.value.trim(), basho:basho.value.trim() });
+				YOTEI.kihon.sort(function(a, b){ return a.youbi - b.youbi; });
+			}
+		}
+		update();
+		row.addEventListener("input", function(){
+			update();
+			markChanged();
+			if(selected){ pick(selected); }
+		});
+	});
+
+	/* ---------- 保存 ---------- */
+	function fileText(){
+		return "/* ===== 練習予定のデータ =====\n"
+			+ "   kanri.html（管理ページ）で保存すると、このファイルが書きかわります。\n"
+			+ "   kihon=毎週の練習  chushi=中止の日  tsuika=追加・変更・大会・その他の日\n"
+			+ "   youbi は 0=日 1=月 2=火 3=水 4=木 5=金 6=土 */\n"
+			+ "const YOTEI = " + JSON.stringify(YOTEI, null, "\t") + ";\n";
+	}
+
+	let fileHandle = null; /* 一度選んだ yotei.js を、ページを閉じるまで覚えておく */
+
+	$("save").addEventListener("click", async function(){
+		if(typing){
+			$("message").textContent = "保存していません。先に「この内容で入れる」か「中止にする」を押してください。やめるときは、その日付をもう一度押してください";
+			return;
+		}
+		/* Chrome と Edge 以外は、直接書きこめないのでダウンロードにする */
+		if(!window.showOpenFilePicker){
+			const a = make("a");
+			a.href = URL.createObjectURL(new Blob([fileText()], { type:"text/javascript" }));
+			a.download = "yotei.js";
+			a.click();
+			changed = false;
+			$("message").textContent = "yotei.js をダウンロードしました。カレンダーフォルダの yotei.js と入れかえてください";
+			return;
+		}
+		try{
+			if(!fileHandle){
+				const picked = (await window.showOpenFilePicker())[0];
+				if(picked.name !== "yotei.js"){
+					$("message").textContent = "保存していません。カレンダーフォルダの yotei.js を選んでください";
+					return;
+				}
+				fileHandle = picked;
+			}
+			const writer = await fileHandle.createWritable();
+			await writer.write(fileText());
+			await writer.close();
+			changed = false;
+			$("message").textContent = "保存しました（サイト公開後は、yotei.js をアップロードし直すと公開中のサイトにも反映されます）";
+		}catch(error){
+			fileHandle = null;
+			$("message").textContent = error.name === "AbortError"
+				? "保存をやめました。変更はまだ保存されていません"
+				: "保存できませんでした。もう一度「保存する」を押してください（" + error.name + "）";
+		}
+	});
+
+	/* 保存せずに閉じようとしたら確認する */
+	window.addEventListener("beforeunload", function(event){
+		if(changed){ event.preventDefault(); }
+	});
+
+	draw();
+	</script>
+</body>
+</html>

@@ -1,0 +1,430 @@
+/* ===== 全ページ共通のデザイン =====
+   ナビバー、メニュー、SNSアイコン、見出し、枠など。
+   ほかのCSSが @import で読み込むので、ここを直すと全ページに反映される（トップだけは top.css） */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Reggae+One&display=swap");
+
+body{
+	margin:0;
+	background:#0f0f0f;
+	color:white;
+	font-family:"Noto Sans JP", sans-serif;
+}
+
+.top-nav{
+background:#ff5a00;
+position:fixed;
+width:100%;
+top:0px;
+left:0px;
+padding:3px;
+z-index:200;
+}
+
+.main-nav{
+ background:#0d0d0d;
+ box-shadow:0 1px 0 #2b2b2b;
+ padding:0 10px;
+ display:flex;
+ justify-content: space-between;
+ position:fixed;
+ width:100%;
+ top:4px;
+ left:0px;
+ box-sizing:border-box;/*widthにpadding border含めて　という指定*/
+ z-index:200;
+}
+
+.emblem{
+	width: 50px;
+	margin-left:40px;
+	margin-top:10px;
+}
+
+.menu-button{
+	background:transparent;
+	cursor:pointer;
+	border:none;
+	width:55px;
+}
+
+.menu-button span{
+  display:block;
+	/*Aー ー ーをー
+	     	 　　　ー
+			 	　　　 ー
+	に変えるためのblock*/
+  width:40px;
+  height:1px;
+  background:white;
+	margin:6px 0;
+}
+
+/* ===== ここから炎のエフェクト ===== */
+@keyframes flame{
+	0%{
+		box-shadow:
+			0 0 6px 2px rgba(255, 220, 80, 0.9),
+			0 -4px 12px 4px rgba(255, 140, 0, 0.8),
+			0 -8px 20px 6px rgba(255, 60, 0, 0.6);
+	}
+	50%{
+		box-shadow:
+			0 0 10px 4px rgba(255, 240, 120, 1),
+			0 -8px 18px 8px rgba(255, 120, 0, 0.9),
+			0 -14px 30px 10px rgba(255, 40, 0, 0.7);
+	}
+	100%{
+		box-shadow:
+			0 0 6px 2px rgba(255, 220, 80, 0.9),
+			0 -4px 12px 4px rgba(255, 140, 0, 0.8),
+			0 -8px 20px 6px rgba(255, 60, 0, 0.6);
+	}
+}
+
+.menu-button.open{
+	animation:flame 0.8s ease-in-out infinite;
+}
+
+.menu-button.open span{
+	background:rgb(255, 200, 80);
+}
+
+@media (prefers-reduced-motion: reduce){
+	.menu-button.open{
+		animation:none;
+	}
+}
+/* ===== 炎のエフェクトここまで ===== */
+
+.menu{
+	display:none;
+	position:fixed;
+	top:79px;
+	left:0;
+	right:0;
+	bottom:0;
+	z-index:300;
+	background:#0d0d0d;
+	overflow-y:auto;
+}
+
+.menu-row{
+	display:flex;
+}
+
+.menu-parent{
+	display:block;
+	padding:50px;
+	color:rgb(253, 253, 253);
+	text-decoration:none;
+	font-size:40px;
+	font-weight:bold;
+}
+
+.menu-children{
+	padding:65px;
+	text-decoration:none;
+	font-size:20px;
+	font-weight:bold;
+}
+
+.menu-children a{
+	padding:20px;
+	color:white;
+	text-decoration:none;
+}
+
+.menu.open{
+	display:block;
+}
+/*menu displya:none を openになったときにblockに変更する*/
+
+.alternative-sns{
+	background:rgb(138, 14, 14, 0.0);
+	height:900px;
+	width:70px;
+	display:flex;
+	flex-direction:column;
+	margin-top:100px;
+	position:fixed;
+	right:0px;
+	top:100px;/*今までと同じ高さに固定*/
+	z-index:100;
+	pointer-events:none;/*アイコンの周りの透明な部分は押せないようにする*/
+}
+
+.instagram{
+	width:50px;
+	margin:10px;
+	margin-top:200px;
+}
+
+.youtube{
+	width:50px;
+	margin:10px;
+}
+
+.tiktok{
+	width:50px;
+	margin:10px;
+}
+
+/* ===== SNSアイコン（オレンジの丸） ===== */
+.alternative-sns svg{
+	display:block;
+}
+.alternative-sns a{
+	margin-bottom:4px;
+	pointer-events:auto;
+	transition:filter .2s;
+}
+.alternative-sns a:hover{
+	filter:brightness(1.25);
+}
+.alternative-sns circle{
+	fill:#ff5a00;
+}
+.alternative-sns path{
+	fill:white;
+}
+
+/* ===== ナビバーの文字 ===== */
+.emblem{
+	display:block;
+	margin-bottom:4px;
+}
+.logo{
+	position:relative;
+}
+.logo-text{
+	position:absolute;/*エンブレムの位置に影響しないように浮かせる*/
+	left:102px;
+	top:50%;
+	transform:translateY(-50%);
+	color:white;
+	font-size:20px;
+	font-weight:900;
+	line-height:1.05;
+	white-space:nowrap;
+}
+.logo-text small{
+	display:block;
+	font-size:14px;
+	font-weight:700;
+}
+.nav-links{
+	position:absolute;
+	left:50%;
+	top:50%;
+	transform:translate(-50%, -50%);
+	display:flex;
+	gap:28px;
+}
+.nav-links a{
+	color:white;
+	font-size:15px;
+	font-weight:700;
+	text-decoration:none;
+}
+.nav-links a:hover,
+.nav-links .now{
+	color:#ff5a00;
+}
+
+/* ===== まだ新しくしていないページ用（SNSの画像と文字を自動でそろえる） ===== */
+.logo a:not(:has(.logo-text))::after{
+	content:"FELBLITZ\A ICHIKAWA FC";
+	white-space:pre;
+	position:absolute;
+	left:102px;
+	top:50%;
+	transform:translateY(-50%);
+	color:white;
+	font-size:16px;
+	font-weight:900;
+	line-height:1.2;
+}
+img.instagram, img.youtube, img.tiktok,
+.instagram-individual, .youtube-individual{
+	display:block;
+	box-sizing:border-box;
+	width:50px;
+	height:50px;
+	padding-top:50px;/*元の画像を枠の外に出して、下の背景画像だけ見せる*/
+	overflow:hidden;
+	background:center / 100% no-repeat;
+}
+img.instagram, .instagram-individual{ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Ccircle cx='25' cy='25' r='25' fill='%23ff5a00'/%3E%3Cpath transform='translate(13 13)' fill='white' d='M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077'/%3E%3C/svg%3E"); }
+img.youtube, .youtube-individual{ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Ccircle cx='25' cy='25' r='25' fill='%23ff5a00'/%3E%3Cpath transform='translate(13 13)' fill='white' d='M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z'/%3E%3C/svg%3E"); }
+img.tiktok{ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Ccircle cx='25' cy='25' r='25' fill='%23ff5a00'/%3E%3Cpath transform='translate(13 13)' fill='white' d='M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z'/%3E%3C/svg%3E"); }
+
+/* ===== ページの見出し（全ページ共通） ===== */
+main{
+	margin-top:79px;
+}
+.page-head{
+	position:relative;
+	overflow:hidden;
+	box-sizing:border-box;
+	min-height:300px;
+	padding:50px 90px;
+	display:flex;
+	flex-direction:column;
+	align-items:center;
+	justify-content:center;
+	text-align:center;
+	background:
+		linear-gradient(118deg, #242424 0 22%, transparent 22.1%),
+		linear-gradient(118deg, transparent 0 80%, rgba(255,90,0,.7) 80.1% 81%, transparent 81.1% 83%, #ff5a00 83.1%),
+		#0f0f0f;
+	border-bottom:1px solid #2b2b2b;
+}
+.page-head::before{
+	content:"";
+	position:absolute;
+	inset:-30px 0;
+	background:url("../images/emblem.png") center / contain no-repeat;
+	opacity:.13;
+}
+.page-head > *{
+	position:relative;
+}
+.page-en{
+	margin:0;
+	font-size:clamp(38px, 7vw, 96px);
+	font-weight:900;
+	line-height:1.1;
+	transform:skewX(-15deg);
+	text-shadow:
+		-4px 0 0 #ff5a00,
+		-8px 0 0 rgba(220, 30, 0, .7),
+		-12px 0 0 rgba(220, 30, 0, .35);
+}
+.page-ja{
+	margin:12px 0 0;
+	font-size:clamp(17px, 1.8vw, 24px);
+	font-weight:700;
+}
+
+/* ===== ページの中身の背景と幅 ===== */
+.page-body{
+	box-sizing:border-box;
+	min-height:calc(100vh - 380px);
+	padding:80px 90px 150px;
+	background:
+		linear-gradient(142deg, transparent 0 60%, rgba(255,90,0,.7) 60.6% 62%, transparent 62.6% 68%, #ff5a00 68.6%) right bottom / 170px 130px no-repeat,
+		#0f0f0f;
+}
+.page-inner{
+	max-width:1100px;
+	margin:0 auto;
+}
+
+/* クラブの3ページを行き来するボタン */
+.sub-nav{
+	display:flex;
+	justify-content:center;
+	gap:10px;
+	margin:0 0 70px;
+}
+.sub-nav a{
+	padding:10px 28px;
+	border:1px solid #3a3a3a;
+	background:#161616;
+	color:white;
+	font-weight:700;
+	text-decoration:none;
+}
+.sub-nav a:hover{
+	border-color:#ff5a00;
+}
+.sub-nav .now{
+	border-color:#ff5a00;
+	background:#ff5a00;
+}
+
+/* ===== トップページと同じ部品 ===== */
+.panel{
+	border:1px solid #3a3a3a;
+	background:#161616;
+	padding:0 24px 24px;
+}
+.panel-title{
+	display:inline-block;
+	margin:-17px 0 18px -32px;
+	padding:5px 34px 5px 16px;
+	background:#ff5a00;
+	color:white;
+	font-size:20px;
+	font-weight:700;
+	line-height:1.3;
+	clip-path:polygon(0 0, 100% 0, calc(100% - 16px) 100%, 0 100%);
+}
+.orange-button{
+	display:block;
+	width:fit-content;
+	margin:0 auto;
+	padding:12px 28px;
+	border-radius:6px;
+	background:#ff5a00;
+	color:white;
+	font-weight:700;
+	text-decoration:none;
+}
+.orange-button:hover{
+	background:#ff7424;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible{
+	outline:3px solid #ffc850;
+	outline-offset:2px;
+}
+
+/* ===== 画面がせまいとき ===== */
+@media (max-width:1100px){
+	.nav-links{
+		display:none;/*三本線メニューから行けるので隠す*/
+	}
+}
+@media (max-width:700px){
+	.page-head{
+		min-height:210px;
+		padding:36px 20px;
+	}
+	.page-body{
+		padding:50px 74px 120px 18px;/*右はSNSアイコンの分あける*/
+	}
+	.sub-nav{
+		gap:6px;
+		margin-bottom:44px;
+	}
+	.sub-nav a{
+		flex:1;
+		padding:10px 0;
+		text-align:center;
+	}
+	.panel{
+		padding:0 14px 16px;
+	}
+	.panel-title{
+		margin-left:-20px;
+		font-size:17px;
+	}
+	.menu-row{
+		flex-direction:column;
+	}
+	.menu-parent{
+		padding:18px 24px;
+		font-size:26px;
+	}
+	.menu-children{
+		padding:0 24px 10px;
+		font-size:16px;
+		display:flex;
+		flex-wrap:wrap;
+	}
+	.menu-children a{
+		padding:8px 14px;
+	}
+}

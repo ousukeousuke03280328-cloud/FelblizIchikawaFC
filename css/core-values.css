@@ -1,0 +1,127 @@
+/* ナビバー、SNSアイコン、見出しは common.css にまとめてある */
+@import url("common.css");
+
+/* ===== 理念 ===== */
+.belief{
+	text-align:center;
+}
+.belief-label{
+	display:inline-block;
+	margin:0 0 30px;
+	padding:3px 16px;
+	background:#ff5a00;
+	font-weight:700;
+}
+.belief-main{
+	margin:0;
+	font-family:"Reggae One", sans-serif;
+	font-size:clamp(34px, 6.4vw, 84px);
+	line-height:1.35;
+	transform:skewX(-10deg);
+	text-shadow:
+		-4px 0 0 #ff5a00,
+		-8px 0 0 rgba(220, 30, 0, .7),
+		-12px 0 0 rgba(220, 30, 0, .35);
+}
+.belief-main span{
+	display:inline-block;/*「、」の後ろで改行させる*/
+}
+/* 情熱＝炎と山中選手、闘争心＝爪あとと少林寺選手、エゴイスト＝光と王冠と潔選手 */
+.belief-words{
+	display:grid;
+	grid-template-columns:repeat(3, 1fr);
+	margin:70px 0 50px;
+	padding:0;
+	list-style:none;
+}
+.belief-words li{
+	position:relative;
+	overflow:hidden;
+	height:500px;
+	margin:0 -18px;/*ななめに切った分、となりと近づける*/
+	clip-path:polygon(14% 0, 100% 0, 86% 100%, 0 100%);
+}
+.belief-words img{
+	display:block;
+	width:100%;
+	height:100%;
+	object-fit:cover;
+	transition:transform .5s;
+}
+.belief-words li:hover img{
+	transform:scale(1.07);
+}
+/* 文字が読めるように、下のほうを暗くする */
+.belief-words li::after{
+	content:"";
+	position:absolute;
+	inset:48% 0 0;
+	background:linear-gradient(transparent, rgba(8,7,8,.55) 45%, rgba(8,7,8,.94) 85%);
+}
+.belief-words p{
+	position:absolute;
+	left:0;
+	right:12%;/*ななめの形の真ん中に合わせる*/
+	z-index:1;
+	margin:0;
+}
+.word-en{
+	bottom:100px;
+	color:#ff6a1a;
+	font-size:13px;
+	font-weight:700;
+	letter-spacing:.28em;
+	text-indent:.28em;/*字間の分だけ、右にずらして真ん中にそろえる*/
+}
+.word-ja{
+	bottom:36px;
+	color:#fff;
+	font-size:46px;
+	font-weight:900;
+	line-height:1.2;
+	letter-spacing:.08em;
+	text-indent:.08em;
+	white-space:nowrap;
+}
+.egoist .word-ja{
+	font-size:40px;
+	letter-spacing:.02em;
+	text-indent:.02em;
+}
+.belief-text{
+	max-width:900px;
+	margin:0 auto;
+	font-size:18px;
+	font-weight:500;
+	line-height:2.1;
+	text-wrap:balance;/*最後の1文字だけ次の行に落ちないようにする*/
+}
+
+@media (max-width:700px){
+	.belief-main{
+		text-shadow:-2px 0 0 #ff5a00, -4px 0 0 rgba(220, 30, 0, .7);
+	}
+	.belief-text{ font-size:16px; text-align:left; }
+}
+@media (max-width:1000px){
+	.belief-words li{ height:400px; margin:0 -12px; }
+	.word-en{ bottom:84px; font-size:11px; letter-spacing:.18em; text-indent:.18em; }
+	.word-ja{ bottom:32px; font-size:34px; }
+	.egoist .word-ja{ font-size:29px; }
+}
+/* スマホでは、たてに3枚ならべる */
+@media (max-width:700px){
+	.belief-words{
+		grid-template-columns:1fr;
+		margin:44px 0 34px;
+	}
+	.belief-words li{
+		height:410px;
+		margin:0 0 -14px;
+		clip-path:polygon(0 7%, 100% 0, 100% 93%, 0 100%);
+	}
+	.belief-words img{ object-position:center 12%; }
+	.belief-words p{ right:0; }
+	.word-en{ bottom:88px; }
+	.word-ja{ bottom:38px; }
+}

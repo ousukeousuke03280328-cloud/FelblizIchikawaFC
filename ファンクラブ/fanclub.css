@@ -1,0 +1,129 @@
+/* ナビバー、SNSアイコン、見出しは css/common.css にまとめてある */
+@import url("../css/common.css");
+
+/* ===== 入会の案内 ===== */
+.lead{
+	margin:0 0 30px;
+	text-align:center;
+	font-size:clamp(20px, 2.6vw, 32px);
+	font-weight:900;
+	line-height:1.6;
+	text-wrap:balance;/*最後の1文字だけ次の行に落ちないようにする*/
+}
+.lead span{
+	display:inline-block;/*「、」の後ろで改行させる*/
+}
+.join-button{
+	display:block;
+	width:fit-content;
+	margin:0 auto;
+	padding:16px 44px;
+	border-radius:6px;
+	background:#333;
+	color:#cfcfcf;
+	font-size:18px;
+	font-weight:700;
+	text-decoration:none;
+}
+.join-button[href]{
+	background:#ff5a00;
+	color:white;
+}
+.join-button[href]:hover{
+	background:#ff7424;
+}
+.join-note{
+	margin:12px 0 0;
+	text-align:center;
+	color:#cfcfcf;
+	font-size:14px;
+}
+.steps + .join-button{
+	margin-top:28px;
+}
+.fan-section{
+	margin-top:80px;
+}
+
+/* 会費・特典・入会できる方 */
+.info{
+	margin:0;
+}
+.info div{
+	display:flex;
+	gap:16px;
+	padding:18px 4px;
+}
+.info div + div{
+	border-top:1px solid #333;
+}
+.info dt{
+	flex:0 0 150px;
+	color:#ff8a4a;
+	font-weight:700;
+}
+.info dd{
+	margin:0;
+	font-weight:700;
+}
+
+/* 手順1、手順2、手順3 と、いまできる応援 */
+.steps,
+.cheer{
+	display:grid;
+	grid-template-columns:repeat(3, minmax(0, 1fr));
+	gap:16px;
+	margin:0;
+	padding:0;
+	list-style:none;
+}
+.steps{
+	counter-reset:step;
+}
+.steps li,
+.cheer a{
+	display:block;
+	height:100%;
+	box-sizing:border-box;
+	padding:20px;
+	background:#202020;
+	color:white;
+	text-decoration:none;
+}
+.steps li{
+	counter-increment:step;
+}
+.steps li::before{
+	content:"手順" counter(step);
+	color:#ff5a00;
+	font-size:22px;
+	font-weight:900;
+}
+.steps h3,
+.cheer h3{
+	margin:4px 0 0;
+	font-size:18px;
+}
+.steps p,
+.cheer p{
+	margin:8px 0 0;
+	color:#cfcfcf;
+	font-size:15px;
+	line-height:1.7;
+}
+.cheer a{
+	border-left:4px solid #ff5a00;
+}
+.cheer a:hover{
+	background:#2c2c2c;
+}
+
+@media (max-width:900px){
+	.steps, .cheer{ grid-template-columns:minmax(0, 1fr); }
+}
+@media (max-width:700px){
+	.fan-section{ margin-top:60px; }
+	.info div{ flex-direction:column; gap:4px; }
+	.info dt{ flex-basis:auto; }
+	.join-button{ width:auto; padding:16px 10px; text-align:center; font-size:16px; }
+}

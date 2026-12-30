@@ -1,0 +1,98 @@
+/* ナビバー、SNSアイコン、見出しは common.css にまとめてある */
+@import url("common.css");
+
+/* ===== ニュースの一覧 ===== */
+.news-list{
+	display:grid;
+	grid-template-columns:repeat(3, minmax(0, 1fr));
+	gap:24px;
+	margin:0 0 90px;
+	padding:0;
+	list-style:none;
+}
+.news-card{
+	display:block;
+	height:100%;
+	box-sizing:border-box;
+	border:1px solid #3a3a3a;
+	background:#161616;
+	color:white;
+	text-decoration:none;
+	transition:border-color .3s;
+}
+a.news-card:hover{
+	border-color:#ff5a00;
+}
+.news-frame{
+	aspect-ratio:16 / 10;
+	overflow:hidden;
+	background:url("../images/emblem.png") center / auto 70% no-repeat #262626;/*写真がまだ無いときはエンブレムを出す*/
+}
+.news-frame img{
+	display:block;
+	width:100%;
+	height:100%;
+	object-fit:cover;
+	object-position:center top;
+	transition:transform .3s;
+}
+a.news-card:hover img{
+	transform:scale(1.08);
+}
+.news-text{
+	padding:16px 18px 22px;
+}
+.news-tag{
+	display:inline-block;
+	padding:1px 7px;
+	background:#ff5a00;
+	font-size:12px;
+	font-weight:700;
+}
+.news-date{
+	margin-left:10px;
+	color:#cfcfcf;
+	font-size:13px;
+	font-weight:700;
+}
+.news-title{
+	margin:10px 0 0;
+	font-size:18px;
+	font-weight:700;
+	line-height:1.6;
+}
+.news-more{
+	margin:10px 0 0;
+	color:#ff8a4a;
+	font-size:14px;
+	font-weight:700;
+}
+
+/* ===== 公式SNS ===== */
+.sns-panel p{
+	margin:0 0 18px;
+}
+.sns-links{
+	display:flex;
+	flex-wrap:wrap;
+	gap:12px;
+}
+.sns-links a{
+	padding:12px 26px;
+	border:1px solid #ff5a00;
+	color:white;
+	font-weight:700;
+	text-decoration:none;
+}
+.sns-links a:hover{
+	background:#ff5a00;
+}
+
+@media (max-width:1000px){
+	.news-list{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width:700px){
+	.news-list{ grid-template-columns:minmax(0, 1fr); margin-bottom:60px; }
+	.news-title{ font-size:16px; }
+	.sns-links a{ flex:1 0 100%; box-sizing:border-box; text-align:center; }
+}

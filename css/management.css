@@ -1,0 +1,163 @@
+/* ナビバー、SNSアイコン、見出しは common.css にまとめてある */
+@import url("common.css");
+
+/* ===== 運営 ===== */
+.header{
+	margin:0;
+	text-align:center;
+	font-size:clamp(23px, 3.6vw, 44px);
+	font-weight:900;
+	line-height:1.5;
+}
+.header span{
+	display:inline-block;/*「、」の後ろで改行させる*/
+}
+.Executive-sentense{
+	margin:14px 0 60px;
+	text-align:center;
+	color:#cfcfcf;
+	font-weight:700;
+	text-wrap:balance;/*最後の1文字だけ次の行に落ちないようにする*/
+}
+.executives{
+	display:grid;
+	grid-template-columns:repeat(2, minmax(0, 400px));
+	justify-content:center;
+	gap:40px;
+}
+.executive{
+	border:1px solid #3a3a3a;
+	background:#161616;
+}
+.CEO-photo,
+.GM-photo{
+	display:block;
+	width:100%;
+	aspect-ratio:7 / 8;
+	object-fit:cover;
+	object-position:center top;
+	border-bottom:4px solid #ff5a00;
+}
+.executive-text{
+	padding:18px 22px 22px;
+}
+.executive-text p{
+	margin:0;
+}
+.executive-role{
+	display:inline-block;
+	padding:1px 12px;
+	background:#ff5a00;
+	font-weight:900;
+}
+.executive-text .Executive-title{
+	margin-top:12px;
+	color:#cfcfcf;
+	font-size:14px;
+	font-weight:700;
+}
+.Executive-name{
+	font-size:28px;
+	font-weight:900;
+}
+
+/* ===== インタビュー ===== */
+.interview-link{
+	display:inline-block;
+	margin-top:10px;
+	color:#ff8a4a;
+	font-weight:700;
+	text-decoration:none;
+}
+.interview-link:hover{
+	text-decoration:underline;
+}
+.interview{
+	max-width:900px;
+	margin:90px auto 0;
+	box-sizing:border-box;
+	scroll-margin-top:110px;/*リンクで飛んだとき、ナビバーに隠れないようにする*/
+}
+.interview-name{
+	margin:0 0 24px;
+	color:#cfcfcf;
+	font-weight:700;
+}
+.qa-list{
+	margin:0;
+}
+.qa{
+	padding:28px 0;
+	border-top:1px solid #333;
+}
+.qa dt{
+	text-wrap:pretty;
+	display:flex;
+	gap:16px;
+	font-size:20px;
+	font-weight:900;
+	line-height:1.6;
+}
+.qa-number{
+	flex:none;
+	color:#ff5a00;
+	font-size:26px;
+	line-height:1.25;
+	transform:skewX(-10deg);
+}
+.qa dd{
+	margin:14px 0 0;
+	padding-left:18px;
+	border-left:4px solid #ff5a00;
+}
+.qa dd p,
+.interview-text{
+	margin:0;
+	font-size:16px;
+	font-weight:500;
+	line-height:2;
+	text-wrap:pretty;/*最後の1文字だけ次の行に落ちないようにする*/
+}
+.qa-long dd p + p{
+	margin-top:14px;
+}
+.interview-heading{
+	margin:0 0 20px;
+	font-size:clamp(20px, 2.6vw, 30px);
+	font-weight:900;
+	line-height:1.5;
+}
+.interview-heading span,
+.interview-last span{
+	display:inline-block;
+}
+.interview-text{
+	margin-bottom:22px;
+}
+.interview-last{
+	margin:10px 0 0;
+	padding:40px 0 20px;
+	border-top:1px solid #333;
+	text-align:center;
+	font-size:clamp(22px, 3vw, 36px);
+	font-weight:900;
+	line-height:1.5;
+}
+.interview-last p{
+	margin:0;
+}
+.interview-last .interview-club{
+	margin-bottom:8px;
+	color:#ff5a00;
+	font-size:16px;
+}
+
+@media (max-width:700px){
+	.interview{ margin-top:70px; }
+	.qa dt{ gap:10px; font-size:16px; }
+	.qa-number{ font-size:20px; line-height:1.3; }
+	.qa dd{ padding-left:12px; }
+	.qa dd p, .interview-text{ font-size:15px; line-height:1.9; }
+	.executives{ grid-template-columns:minmax(0, 1fr); gap:24px; }
+	.Executive-sentense{ font-size:14px; margin-bottom:40px; }
+}
