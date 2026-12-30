@@ -3,7 +3,18 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>felblitz_official</title>
+	<title>フェルブリッツ市川FC 公式サイト | FELBLITZ ICHIKAWA FC</title>
+	<!-- ▼ Google検索用 -->
+	<meta name="description" content="フェルブリッツ市川FC（FELBLITZ ICHIKAWA FC）の公式サイトです。千葉県市川市のソサイチクラブ、フェルブリッツ市川のニュース、試合日程・結果、選手紹介、ファンクラブの情報をお届けします。">
+	<link rel="canonical" href="https://ousukeousuke03280328-cloud.github.io/FelblizIchikawaFC/">
+	<link rel="icon" href="images/emblem.png">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="フェルブリッツ市川FC 公式サイト | FELBLITZ ICHIKAWA FC">
+	<meta property="og:description" content="フェルブリッツ市川FC（FELBLITZ ICHIKAWA FC）の公式サイトです。千葉県市川市のソサイチクラブ、フェルブリッツ市川のニュース、試合日程・結果、選手紹介、ファンクラブの情報をお届けします。">
+	<meta property="og:url" content="https://ousukeousuke03280328-cloud.github.io/FelblizIchikawaFC/">
+	<meta property="og:image" content="https://ousukeousuke03280328-cloud.github.io/FelblizIchikawaFC/images/emblem.png">
+	<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsTeam", "name": "フェルブリッツ市川FC", "alternateName": ["フェルブリッツ市川", "FELBLITZ ICHIKAWA FC"], "url": "https://ousukeousuke03280328-cloud.github.io/FelblizIchikawaFC/", "logo": "https://ousukeousuke03280328-cloud.github.io/FelblizIchikawaFC/images/emblem.png", "sameAs": ["https://www.instagram.com/felblitz_official", "https://youtube.com/channel/UCnecQwcgM94ykT7z-9NpuwA", "https://www.tiktok.com/@fc70240"]}</script>
+	<!-- ▲ Google検索用 -->
 	<link rel="stylesheet" href="css/top.css">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -156,6 +167,43 @@
 					<a class="schedule-button" href="カレンダー/index.html">カレンダーを見る</a>
 				</section>
 			</div>
+
+			<!-- ③ スポンサー（ロゴ画像は images フォルダに入れる） -->
+			<style>
+				.sponsor{ padding:60px 90px 80px; background:white; color:#111; text-align:center; }
+				.sponsor-title{ margin:0 0 32px; font-size:28px; font-weight:900; }
+				.sponsor-list{ display:grid; grid-template-columns:repeat(2, minmax(0, 300px)); justify-content:center; gap:40px; }
+				.sponsor-item{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; }
+				.sponsor-item img{ width:100%; height:150px; object-fit:contain; }
+				.sponsor-item p{ margin:0; font-size:18px; font-weight:700; }
+				.sponsor-item .sponsor-dark{ box-sizing:border-box; padding:10px 20px; background:#0d0d0d; }/*ロゴの文字が白いので、後ろを黒くする*/
+				@media (max-width:700px){
+					.sponsor{ padding:44px 74px 50px 18px; }/*右はSNSアイコンの分あける*/
+					.sponsor-list{ gap:16px; }
+					.sponsor-item img{ height:110px; }
+					.sponsor-item .sponsor-dark{ padding:8px; }
+					.sponsor-item p{ font-size:14px; }
+				}
+			</style>
+			<section class="sponsor" id="sponsor">
+				<h2 class="sponsor-title">SPONSOR</h2>
+				<div class="sponsor-list">
+					<div class="sponsor-item">
+						<img class="sponsor-dark" src="images/kftfarm.png" alt="">
+						<p>KFTFARM</p>
+					</div>
+					<div class="sponsor-item">
+						<img src="images/isemoto.jpg" alt="">
+						<p>伊勢元牧商店</p>
+					</div>
+				</div>
+			</section>
+
+			<!-- ④ チーム紹介（Google検索でチーム名を見つけてもらうための文） -->
+			<section style="padding:32px 74px; background:#0d0d0d; color:#cfcfcf; text-align:center;">
+				<h1 style="margin:0 0 10px; color:white; font-size:18px; font-weight:900;">フェルブリッツ市川FC 公式サイト</h1>
+				<p style="margin:0; font-size:14px; line-height:1.8;">フェルブリッツ市川FCは、千葉県市川市のソサイチクラブです。</p>
+			</section>
 		</main>
 
 		<script>
@@ -229,7 +277,9 @@
 	/* 直近の予定試合日程 */
 	if(yotei){
 		const teams = make("div", "match-teams", "");
-		teams.append(make("span", "", "FELBLITZ"), make("span", "match-score", "VS"), make("span", "", yotei.aite || "相手未定"));
+		teams.style = "gap:6px; font-size:min(17px, 3.1vw); word-break:keep-all;";	/* スマホでは少し小さくして、名前が変なところで切れないようにする */
+		/* \u200b は、せまい画面で改行してよい場所のしるし（画面には出ない） */
+		teams.append(make("span", "", "フェルブリッツ\u200b市川FC"), make("span", "match-score", "VS"), make("span", "", yotei.aite || "相手未定"));
 		yoteiBox.append(
 			make("p", "match-date", dayText(yotei.hi) + "　" + (yotei.jikan || "時間未定")),
 			teams,
