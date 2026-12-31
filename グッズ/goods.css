@@ -1,6 +1,49 @@
 /* ナビバー、SNSアイコン、見出しは css/common.css にまとめてある */
 @import url("../css/common.css");
 
+/* ===== 商品ボタン ===== */
+html{
+	scroll-behavior:smooth;
+}
+.goods-jump{
+	display:flex;
+	flex-wrap:wrap;
+	justify-content:center;
+	gap:12px;
+	margin:0 0 36px;
+}
+.goods-jump a{
+	padding:12px 24px;
+	border:1px solid #ff5a00;
+	border-radius:6px;
+	background:#161616;
+	color:white;
+	font-weight:700;
+	text-align:center;
+	text-decoration:none;
+}
+.goods-jump a:hover{
+	background:#ff5a00;
+}
+/* 移動したとき、上のナビバーと見出しに隠れないようにする */
+.goods-jump,
+.goods-list,
+.goods-item{
+	scroll-margin-top:140px;
+}
+.goods-back{
+	display:block;
+	width:fit-content;
+	margin:20px 0 0 auto;
+	padding:6px 0;
+	color:#ff8a4a;
+	font-size:14px;
+	font-weight:700;
+}
+@media (prefers-reduced-motion:reduce){
+	html{ scroll-behavior:auto; }
+}
+
 .goods-note{
 	margin:0 0 60px;
 	text-align:center;
@@ -109,6 +152,8 @@
 	.goods-list{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width:700px){
+	.goods-jump{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; margin-bottom:28px; }
+	.goods-jump a{ padding:12px 2px; font-size:14px; }
 	.goods-note{ margin-bottom:44px; }
 	.goods-section + .goods-section{ margin-top:60px; }
 	.goods-list, .team-list, .uniform{ grid-template-columns:minmax(0, 1fr); }

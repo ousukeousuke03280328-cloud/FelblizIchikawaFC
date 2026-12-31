@@ -97,26 +97,38 @@
 		<div class="page-body">
 			<div class="page-inner">
 				<!-- 商品の名前・値段・注文先は、同じフォルダの goods.js に書くと、ここに自動で出る -->
+				<!-- 商品ボタン。押すと、このページの中のその商品まで移動する（# の後ろは、行き先の id と同じ名前） -->
+				<nav class="goods-jump" id="erabu" aria-label="商品をえらぶ">
+					<a href="#team-towel">チームタオル</a>
+					<a href="#kinchaku">巾着袋</a>
+					<a href="#clear-file">クリアファイル</a>
+					<a href="#towel">選手タオル</a>
+					<a href="#uniform">ユニフォーム</a>
+				</nav>
 				<p class="goods-note" hidden>ただいま販売の準備中です。</p>
 
 				<section class="panel goods-section">
 					<h2 class="panel-title">チームタオル</h2>
 					<ul class="goods-list team-list" id="team-towel"></ul>
+					<a class="goods-back" href="#erabu">↑ 商品ボタンに戻る</a>
 				</section>
 
 				<section class="panel goods-section">
 					<h2 class="panel-title">巾着袋・クリアファイル</h2>
 					<ul class="goods-list team-list" id="komono"></ul>
+					<a class="goods-back" href="#erabu">↑ 商品ボタンに戻る</a>
 				</section>
 
 				<section class="panel goods-section">
 					<h2 class="panel-title">選手タオル</h2>
 					<ul class="goods-list" id="towel"></ul>
+					<a class="goods-back" href="#erabu">↑ 商品ボタンに戻る</a>
 				</section>
 
 				<section class="panel goods-section">
 					<h2 class="panel-title">選手ユニフォーム</h2>
 					<div class="goods-item uniform" id="uniform"></div>
+					<a class="goods-back" href="#erabu">↑ 商品ボタンに戻る</a>
 				</section>
 			</div>
 		</div>
@@ -172,6 +184,7 @@
 		/* 巾着袋・クリアファイル */
 		KOMONO_LIST.forEach(function(goods){
 			const li = make("li", "goods-item", "");
+			li.id = goods.id;
 			const text = make("div", "goods-text", "");
 			text.append(make("h3", "goods-name", goods.namae));
 			addPrice(text, goods, "準備中");
