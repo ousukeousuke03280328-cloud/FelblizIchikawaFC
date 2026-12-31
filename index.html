@@ -23,6 +23,76 @@
 	
 
 	<body>
+	<!-- ▼ 開いたときに流れる動画（オープニング）。やめたいときは、ここから下の ▲ までを消す -->
+	<style>
+		#opening{ position:fixed; inset:0; z-index:9999; overflow:hidden; background:#0b0b0b; transition:opacity .5s; }
+		#opening[hidden]{ display:none; }
+		#opening.end{ opacity:0; pointer-events:none; }
+		#opening video{ display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; }
+		#opening button{ position:absolute; right:20px; bottom:max(24px, env(safe-area-inset-bottom)); width:auto; padding:10px 22px; border:1px solid rgba(255,255,255,.7); border-radius:999px; background:rgba(0,0,0,.55); color:white; font:700 14px "Noto Sans JP", sans-serif; }
+		/* 縦長の画面（スマホ）では、エンブレムの左右が切れない大きさにする */
+		@media (max-aspect-ratio:1/1){
+			#opening video{ position:absolute; left:50%; top:50%; width:235vw; height:auto; max-width:none; transform:translate(-50%, -50%);
+				-webkit-mask-image:linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image:linear-gradient(transparent, #000 14%, #000 86%, transparent); }
+		}
+	</style>
+	<div id="opening" hidden>
+		<video muted playsinline preload="none" src="videos/opening.mp4"></video>
+		<button type="button">スキップ</button>
+	</div>
+	<script>
+	{
+		const JIKAN = 60;	/* 何分アクセスがなかったら、また動画を流すか */
+
+		const opening = document.querySelector("#opening");
+		const video = opening.querySelector("video");
+		const KEY = "felblitz-last-access";
+		const kiroku = function(){ try{ localStorage.setItem(KEY, Date.now()); }catch(e){} };
+
+		let last = 0;
+		try{ last = Number(localStorage.getItem(KEY)) || 0; }catch(e){}
+
+		/* サイトの中のほかのページから戻ってきたときは、サイトを見ている途中なので流さない */
+		const nav = performance.getEntriesByType("navigation")[0];
+		const tochu = !!nav && nav.type === "navigate" && document.referrer.startsWith(new URL(".", location.href).href);
+
+		/* 開いたときと、離れたときの時間を覚えておく */
+		kiroku();
+		addEventListener("pagehide", kiroku);
+
+		if(!tochu && Date.now() - last >= JIKAN * 60 * 1000){
+			let owari = false;
+			const close = function(){
+				if(owari){ return; }
+				owari = true;
+				document.documentElement.style.overflow = "";
+				opening.classList.add("end");
+				setTimeout(function(){ opening.remove(); }, 600);
+			};
+
+			opening.hidden = false;
+			document.documentElement.style.overflow = "hidden";
+			opening.querySelector("button").addEventListener("click", close);
+			video.addEventListener("ended", close);
+			video.addEventListener("error", close);
+
+			/* 4秒たっても始まらない、始まっても途中で止まったときは、待たずにトップページを出す */
+			let timer = setTimeout(close, 4000);
+			video.addEventListener("timeupdate", function(){
+				clearTimeout(timer);
+				timer = setTimeout(close, 3000);
+			});
+
+			/* 自動再生が止められているとき（スマホの省電力モードなど）も、すぐトップページを出す */
+			video.muted = true;
+			const p = video.play();
+			if(p){ p.catch(close); }
+		}else{
+			opening.remove();
+		}
+	}
+	</script>
+	<!-- ▲ オープニングここまで -->
 	<nav class="top-nav">
 	</nav>
 
