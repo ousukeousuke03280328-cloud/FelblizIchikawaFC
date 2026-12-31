@@ -17,6 +17,12 @@ const TEAM_TOWEL_LIST = [
 	{ namae:"オレンジ×マスコット柄", shashin:"team-towel-4.jpg" },
 ];
 
+/* ▼ 巾着袋・クリアファイル（値段と注文先は、1つずつ書く） */
+const KOMONO_LIST = [
+	{ namae:"巾着袋",         nedan:"2,300円", chumon:"", shashin:"kinchaku.jpg" },
+	{ namae:"クリアファイル", nedan:"300円", chumon:"", shashin:"clear-file.jpg" },
+];
+
 /* ▼ 選手タオル（値段と注文先は、全部のタオルに同じものが出る） */
 const TOWEL = { nedan:"2,300円", chumon:"" };
 

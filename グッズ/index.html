@@ -105,6 +105,11 @@
 				</section>
 
 				<section class="panel goods-section">
+					<h2 class="panel-title">巾着袋・クリアファイル</h2>
+					<ul class="goods-list team-list" id="komono"></ul>
+				</section>
+
+				<section class="panel goods-section">
 					<h2 class="panel-title">選手タオル</h2>
 					<ul class="goods-list" id="towel"></ul>
 				</section>
@@ -162,6 +167,16 @@
 			addPrice(text, TEAM_TOWEL, "準備中");
 			li.append(photo(towel.shashin, "チームタオル " + towel.namae, 1200, 360), text);
 			document.querySelector("#team-towel").append(li);
+		});
+
+		/* 巾着袋・クリアファイル */
+		KOMONO_LIST.forEach(function(goods){
+			const li = make("li", "goods-item", "");
+			const text = make("div", "goods-text", "");
+			text.append(make("h3", "goods-name", goods.namae));
+			addPrice(text, goods, "準備中");
+			li.append(photo(goods.shashin, goods.namae + "の見本", 1200, 800), text);
+			document.querySelector("#komono").append(li);
 		});
 
 		/* 選手タオル */
