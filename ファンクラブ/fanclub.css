@@ -67,6 +67,36 @@
 	font-weight:700;
 }
 
+/* 入会時特典・年間通常特典の一覧 */
+.tokuten{
+	margin:0;
+	padding:0;
+	list-style:none;
+}
+.tokuten li{
+	position:relative;
+	padding-left:18px;
+	line-height:1.6;
+}
+.tokuten li + li{
+	margin-top:12px;
+}
+.tokuten li::before{
+	content:"";
+	position:absolute;
+	left:0;
+	top:0.55em;
+	width:8px;
+	height:8px;
+	background:#ff5a00;
+}
+.info small{
+	display:block;
+	color:#cfcfcf;
+	font-size:14px;
+	font-weight:400;
+}
+
 /* 手順1、手順2、手順3 と、いまできる応援 */
 .steps,
 .cheer{
