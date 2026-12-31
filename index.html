@@ -60,7 +60,10 @@
 		kiroku();
 		addEventListener("pagehide", kiroku);
 
-		if(!tochu && Date.now() - last >= JIKAN * 60 * 1000){
+		/* 動作確認用：URLの最後に ?test を付けて開くと、毎回かならず流す */
+		const test = new URLSearchParams(location.search).has("test");
+
+		if(test || (!tochu && Date.now() - last >= JIKAN * 60 * 1000)){
 			let owari = false;
 			const close = function(){
 				if(owari){ return; }
