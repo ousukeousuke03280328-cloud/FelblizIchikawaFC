@@ -101,6 +101,9 @@
 					<a href="../信念/index.html">信念</a>
 					<a href="../運営/index.html">運営</a>
 				</div>
+
+				<a class="orange-button latest-button" href="#latest">最新の歴史へ ↓</a>
+
 				<ul class="timeline">
 					<li>
 					<time>2026.01</time>
@@ -288,7 +291,7 @@
 					</li>
 				</ul>
 
-				<ul class="timeline-final">
+				<ul class="timeline-final" id="latest">
 					<li>
 					<time>2026.12</time>
 						<div class="p">
@@ -296,6 +299,26 @@
 							<p>5週連続ってやべぇなぁ😩</p>
 							<p>雨☔降ってた、あと寒かった🥶</p>
 							<p>でも楽しかった☺️</p>
+							<p>　</p>
+							<p><span class="day">14</span>れおの知人チームと9度目の対戦</p>
+							<p>6週連続？？？ ？ えぇ？？？？</p>
+							<p>人数が少なかったので、ごちゃ混ぜ5VS5❗️</p>
+							<p>少ない人数で大きなコート🧥、疲れました🥱</p>
+							<p>　</p>
+							<p><span class="day">20</span>フェルブリッツ大忘年会&amp;ファン感謝祭</p>
+							<p>涙と歓喜の岡村桜助公開引退セレモニー😢</p>
+							<p>開催しました！ なんと一名サポーターさんがきてくれました！ フェルブリッツ初のサポーターということで、とても感動しちゃいました🥹</p>
+							<p>ユース生のまさきも参加してくれた👍</p>
+							<p>みんなで楽しみました😀</p>
+							<p>　</p>
+							<p><span class="day">21</span>れおの知人チームと10度目の対戦</p>
+							<p>7週連続じゃ！ 知人チーム史上最高戦力？ぽい感じでとても強かった！ だが、我々も負けていない。お互い熱く激しくぶつかり合いました！</p>
+							<p>　</p>
+							<p><span class="day">24</span>大会前ラストトレーニング🏋️‍♀️</p>
+							<p>　</p>
+							<p><span class="day">27</span>5回目の大会に参戦❗️</p>
+							<p>優勝🏆目指し戦いました🪖  が、1勝3敗で第5位😢    来年以降の課題が多く出た日になりました。副キャプテンが体調不良で欠場したことの影響はかなり大きかった😣</p>
+							<p>もっと強くならないといけないと全員が感じたはずです、やるしかない🤼</p>
 						</div>
 					</li>
 				</ul>
@@ -311,6 +334,20 @@
 	button.addEventListener("click", function(){
 		menu.classList.toggle("open");
 		button.classList.toggle("open");
+	});
+
+	/* 「最新の歴史へ」ボタン：年表の一番下にある日付まで自動でスクロールする
+	   （下に出来事を書き足せば、行き先も自動で新しくなる） */
+	const latestButton = document.querySelector(".latest-button");
+	const days = document.querySelectorAll(".page-inner .day");
+
+	latestButton.addEventListener("click", function(event){
+		event.preventDefault();
+		const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+		days[days.length - 1].parentElement.scrollIntoView({
+			behavior: reduce ? "auto" : "smooth",
+			block: "start"
+		});
 	});
 	</script>
 </body>

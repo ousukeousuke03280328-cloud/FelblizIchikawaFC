@@ -1,6 +1,16 @@
 /* ナビバー、SNSアイコン、見出しは common.css にまとめてある */
 @import url("common.css");
 
+/* ===== 「最新の歴史へ」ボタン（色と形は common.css の orange-button） ===== */
+.latest-button{
+	margin:-30px auto 50px;
+}
+/* 移動したとき、上のナビバーに隠れないようにする */
+#latest,
+.p p{
+	scroll-margin-top:110px;
+}
+
 /* ===== 年表 ===== */
 .timeline,
 .timeline-final{
@@ -78,6 +88,7 @@ time{
 	}
 }
 @media (max-width:700px){
+	.latest-button{ margin:-20px auto 34px; }
 	.p{ padding:14px; }
 	.p p{ font-size:15px; line-height:1.8; }
 }
